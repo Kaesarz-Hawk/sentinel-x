@@ -6,3 +6,22 @@ sentinel-x-reports/
 .tmp.*
 tmp/
 .DS_Store
+
+# local secrets and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# editor and operating-system files
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
+
+# temporary and test output
+*.tmp
+*.swp
+*.swo
+coverage/

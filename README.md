@@ -8,9 +8,11 @@
 
 ![Bash](https://img.shields.io/badge/Bash-4%2B-4EAA25?logo=gnubash&logoColor=white)
 ![Platform](https://img.shields.io/badge/Platform-Linux%20%7C%20WSL2-blue)
-![Tests](https://img.shields.io/badge/tests-232%20passing-brightgreen)
+![Tests](https://img.shields.io/badge/tests-232%20assertions-blue)
 ![Dependencies](https://img.shields.io/badge/dependencies-none%20(coreutils%20only)-lightgrey)
 ![License](https://img.shields.io/badge/license-MIT-yellow)
+[![GitHub stars](https://img.shields.io/github/stars/Kaesarz-Hawk/sentinel-x?style=social)](https://github.com/Kaesarz-Hawk/sentinel-x)
+[![GitHub forks](https://img.shields.io/github/forks/Kaesarz-Hawk/sentinel-x?style=social)](https://github.com/Kaesarz-Hawk/sentinel-x/fork)
 
 A full-screen, colour terminal application that shows **everything about your machine** (hardware, processes, disks, network, logs) and **flags suspicious activity** (unexpected ports, odd remote IPs, runaway processes) with explainable rules, an alert centre and exportable reports.
 
@@ -37,8 +39,9 @@ A full-screen, colour terminal application that shows **everything about your ma
 13. [Live demo](#-live-demo-trigger-real-alerts)
 14. [Safety & design decisions](#-safety--design-decisions)
 15. [Limitations](#-limitations)
-16. [Individual contributions](#-individual-contributions)
-17. [License](#-license)
+16. [Contributing](#-contributing)
+17. [Individual contributions](#-individual-contributions)
+18. [License](#-license)
 
 ---
 
@@ -56,7 +59,7 @@ A full-screen, colour terminal application that shows **everything about your ma
 | **Course** | CSE 210 – Operating Systems Lab |
 | **Program / Intake / Section** | B.Sc. in CSE · Intake 55 · Section 07 |
 | **Submitted to** | Sumit Alam Khan, Lecturer, Dept. of CSE, BUBT |
-| **Repository** | <https://github.com/Kaesarz-Hawk/CSE-210-Bash-Project> |
+| **Repository** | <https://github.com/Kaesarz-Hawk/sentinel-x> |
 
 ---
 
@@ -91,8 +94,8 @@ Plus: Unicode ↔ ASCII fallback, colour ↔ monochrome, terminal-resize handlin
 
 ```bash
 # 1. Get the code
-git clone https://github.com/Kaesarz-Hawk/CSE-210-Bash-Project.git
-cd CSE-210-Bash-Project
+git clone https://github.com/Kaesarz-Hawk/sentinel-x.git
+cd sentinel-x
 
 # 2. One-time setup (fixes Windows line endings, makes scripts executable, checks tools)
 bash install.sh
@@ -268,6 +271,19 @@ kill %1 %2                                       # clean up
 * Auth-failure and service rules need `/var/log/auth.log` or systemd, often absent on WSL (the program says so instead of failing).
 * Process-to-socket mapping for other users' processes needs root.
 * Detection is heuristic and baseline-based; a match is a prompt to investigate, not proof of compromise.
+
+## 🤝 Contributing
+
+Contributions, bug reports and ideas are welcome. Open an issue to discuss
+larger changes, or submit a pull request with a focused description of the
+problem and solution.
+
+Before submitting:
+
+1. Run `bash -n` on changed shell scripts.
+2. Run the automated suite with `bash tests/run_tests.sh`.
+3. Update relevant documentation and avoid including secrets, private logs or
+   runtime data.
 
 ## 🤝 Individual contributions
 
