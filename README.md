@@ -4,7 +4,7 @@
 
 ### Linux System Intelligence & Security Monitor — written in pure Bash
 
-**CSE 210 · Operating Systems Lab · Bangladesh University of Business & Technology (BUBT)**
+**A personal Linux systems and security project**
 
 ![Bash](https://img.shields.io/badge/Bash-4%2B-4EAA25?logo=gnubash&logoColor=white)
 ![Platform](https://img.shields.io/badge/Platform-Linux%20%7C%20WSL2-blue)
@@ -24,42 +24,22 @@ A full-screen, colour terminal application that shows **everything about your ma
 
 ## 📑 Table of contents
 
-1. [Team](#-team)
-2. [Why SENTINEL-X](#-why-sentinel-x)
-3. [Features](#-features)
-4. [Quick start](#-quick-start)
-5. [Usage & keyboard keys](#-usage--keyboard-keys)
-6. [Detection rules](#-detection-rules)
-7. [Screenshots](#-screenshots)
-8. [Architecture](#-architecture)
-9. [Directory structure](#-directory-structure)
-10. [Configuration & sample input files](#-configuration--sample-input-files)
-11. [Bash concepts demonstrated](#-bash-concepts-demonstrated)
-12. [Testing](#-testing)
-13. [Live demo](#-live-demo-trigger-real-alerts)
-14. [Safety & design decisions](#-safety--design-decisions)
-15. [Limitations](#-limitations)
-16. [Contributing](#-contributing)
-17. [Individual contributions](#-individual-contributions)
-18. [License](#-license)
-
----
-
-## 👥 Team
-
-| Role | Name | Student ID |
-|------|------|------------|
-| **Team Leader** | **Kawsar Hoque** | 20255103270 |
-| Member | Sohan Talukder | 20255103246 |
-| Member | Md. Al Amin Rifat | 20261103249 |
-| Member | Resalat | 20255103278 |
-
-| | |
-|---|---|
-| **Course** | CSE 210 – Operating Systems Lab |
-| **Program / Intake / Section** | B.Sc. in CSE · Intake 55 · Section 07 |
-| **Submitted to** | Sumit Alam Khan, Lecturer, Dept. of CSE, BUBT |
-| **Repository** | <https://github.com/Kaesarz-Hawk/sentinel-x> |
+1. [Why SENTINEL-X](#-why-sentinel-x)
+2. [Features](#-features)
+3. [Quick start](#-quick-start)
+4. [Usage & keyboard keys](#-usage--keyboard-keys)
+5. [Detection rules](#-detection-rules)
+6. [Screenshots](#-screenshots)
+7. [Architecture](#-architecture)
+8. [Directory structure](#-directory-structure)
+9. [Configuration & sample input files](#-configuration--sample-input-files)
+10. [Bash concepts demonstrated](#-bash-concepts-demonstrated)
+11. [Testing](#-testing)
+12. [Live demo](#-live-demo-trigger-real-alerts)
+13. [Safety & design decisions](#-safety--design-decisions)
+14. [Limitations](#-limitations)
+15. [Contributing](#-contributing)
+16. [License](#-license)
 
 ---
 
@@ -166,7 +146,14 @@ All screenshots are captured from the real running program (Ubuntu 24.04, Bash 5
 | **System Health** | **HTML report** |
 | ![health](docs/screenshots/health.png) | ![html](docs/screenshots/html_report.png) |
 
+Project artwork:
+
+![SENTINEL-X security radar](docs/assets/security-radar.jpg)
+![SENTINEL-X security shield](docs/assets/security-shield-alt.jpg)
+
 ## 🏗️ Architecture
+
+![SENTINEL-X architecture](docs/assets/architecture-visual.jpg)
 
 ```mermaid
 flowchart TD
@@ -213,13 +200,30 @@ sentinel-x/
 ├── tests/                   # automated test-suite + sample input data
 │   ├── run_tests.sh  lib.sh  test_*.sh  demo.sh
 │   └── fixtures/            #   sample /proc/net files & PID map used as test input
-└── docs/                    # design docs, run guide, demo guide, screenshots
-    └── screenshots/         #   real program screenshots + sample HTML report
+└── docs/
+    ├── ARCHITECTURE.md
+    ├── DATA_AND_STORAGE.md
+    ├── DEMO_GUIDE.md
+    ├── DETECTION_RULES.md
+    ├── DEVELOPMENT_ROADMAP.md
+    ├── FEATURES.md
+    ├── GITHUB_WORKFLOW.md
+    ├── INDEX.md
+    ├── PROJECT_OVERVIEW.md
+    ├── PROJECT_PROPOSAL_TEMPLATE.md
+    ├── RUN_GUIDE.md
+    ├── TESTING.md
+    ├── UI_SPECIFICATION.md
+    ├── WSL_AND_LINUX_COMPATIBILITY.md
+    ├── assets/              # project artwork
+    └── screenshots/         # real screenshots + sample HTML report
 ```
+
+Browse the [full documentation index](docs/INDEX.md) for the project
+overview, setup guides, architecture, testing notes and demo instructions.
 
 ## ⚙️ Configuration & sample input files
 
-* Submission documents: [`docs/submission/`](docs/submission) (proposal + report PDFs).
 * [`config/settings.conf`](config/settings.conf) — refresh intervals, CPU/RAM/disk thresholds, detection thresholds, watch-listed ports, retention. Copied to `~/.config/sentinel-x/settings.conf` on first run. Invalid values are rejected and defaults kept.
 * [`tests/fixtures/`](tests/fixtures) — sample `/proc/net/{tcp,tcp6,udp,udp6,dev,route}` and a PID map used as **sample input** to test the parsers and detection rules deterministically (`SX_PROC_NET`, `SX_PIDMAP_FILE` environment overrides).
 
@@ -285,15 +289,15 @@ Before submitting:
 3. Update relevant documentation and avoid including secrets, private logs or
    runtime data.
 
-## 🤝 Individual contributions
+## 🤝 Contributing
 
-| Member | Name / ID | Contribution |
-|--------|-----------|--------------|
-| 1 (Leader) | Kawsar Hoque — 20255103270 | Architecture, `main.sh`, `core/`, `ui/` renderer, dashboard, integration, installer, GitHub management |
-| 2 | Sohan Talukder — 20255103246 | Hardware & OS module, Process Manager (incl. safe-kill), Disk Analyzer |
-| 3 | Md. Al Amin Rifat — 20261103249 | Network Monitor, `/proc/net` parser, baseline, detection rules SEC-001…010 |
-| 4 | Resalat — 20255103278 | Log Analyzer, Alert Center, Performance History, Health score, Report Generator, tests |
+This is a personal project, and focused contributions are welcome. Open an
+issue to discuss larger changes or submit a pull request with a clear
+description of the problem and solution.
+
+Before submitting, run `bash -n` on changed shell scripts and
+`bash tests/run_tests.sh`, then update any affected documentation.
 
 ## 📄 License
 
-[MIT](LICENSE) © 2026 Kawsar Hoque, Sohan Talukder, Md. Al Amin Rifat, Resalat — BUBT CSE 210.
+[MIT](LICENSE)
