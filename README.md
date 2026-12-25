@@ -187,7 +187,7 @@ Full design: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md), [`docs/DETECTION_RU
 ## 📁 Directory structure
 
 ```text
-CSE-210-Bash-Project/
+sentinel-x/
 ├── main.sh                  # entry point: CLI parsing, module loader, main menu
 ├── install.sh / uninstall.sh# setup (CRLF fix, chmod, dependency check) / removal
 ├── README.md  LICENSE  CHANGELOG.md
